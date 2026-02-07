@@ -1,0 +1,348 @@
+/* ============================================
+   ROOT DIRECTORY - CUSTOMIZE COLORS & FONTS HERE
+   ============================================ */
+:root {
+    /* COLORS - Neutral tones (Change these to match your preference) */
+    --transition-color: #460c1c;        /* Solid color for left-to-right transition (dark gray) */
+    --background-color: #460c1c;        /* Background color (light gray) */
+    --main-heading-color: #ffffff;      /* Color for "Happy Rose Day, Apsara" (almost black) */
+    --main-text-color: #ffffff;         /* Color for the lorem ipsum text (medium gray) */
+    --transition-text-color: #ffffff;   /* Color for "I love you" text during transition (white) */
+    
+    /* FONTS - Apple system fonts for that iPhone feel */
+    --heading-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --transition-font: Parisienne, Arial, sans-serif;
+    
+    /* CUSTOM CURSOR - Add your lily image here */
+    /* INSTRUCTIONS: Place your lily cursor image in the same folder as this CSS file */
+    /* Then update the filename below (e.g., 'lily-cursor.png' or 'my-lily.png') */
+    --cursor-image: url('pink-lily-with-pink-spots-it_1206001-276.avif');  /* Replace 'lily-cursor.png' with your lily image filename */
+    --cursor-size: 32px;  /* Adjust cursor size (recommended: 24px - 48px) */
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--text-font);
+    overflow: hidden; /* Prevent scrolling during transition */
+    width: 100%;
+    height: 100vh;
+    background-color: #481613; /* Match transition color to prevent white edges */
+    /* NO CURSOR - removed */
+}
+
+/* Apply custom cursor only to interactive elements (text) */
+a, button, input, textarea, select {
+    cursor: var(--cursor-image), pointer;
+}
+
+.parisienne-regular {
+  font-family: "Parisienne", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ============================================
+   TRANSITION OVERLAY - Slides left to right
+   ============================================ */
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--transition-color);
+    z-index: 1000;
+    /* Animation: slide from left (0%) to right (100%) over 13 seconds */
+    animation: slideRight 13s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    /* Remove white edges */
+    box-shadow: none;
+    outline: none;
+}
+
+@keyframes slideRight {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ============================================
+   TRANSITION TEXT - "I love you" in multiple languages
+   iPhone-style smooth fade in/out transitions
+   ============================================ */
+.transition-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    font-family: var(--transition-font);
+    font-size: 3.5rem;
+    font-weight: 300; /* Light weight like iPhone */
+    color: var(--transition-text-color);
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    /* Smooth fade-in on load */
+    opacity: 0;
+    animation: initialFadeIn 0.8s ease-in forwards;
+}
+
+/* Initial fade-in for the first word */
+@keyframes initialFadeIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Smooth fade transition classes (applied by JavaScript) */
+.transition-text.fade-out {
+    animation: smoothFadeOut 0.3s ease-out forwards;
+}
+
+.transition-text.fade-in {
+    animation: smoothFadeIn 0.3s ease-in forwards;
+}
+
+/* iPhone-style smooth fade out */
+@keyframes smoothFadeOut {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+}
+
+/* iPhone-style smooth fade in */
+@keyframes smoothFadeIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Final fade out at the end of transition */
+.transition-text.final-fade {
+    animation: finalFadeOut 1s ease-out forwards;
+}
+
+@keyframes finalFadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   MAIN CONTENT - Initially blurred, revealed after transition
+   ============================================ */
+.main-content {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Blur effect for first 13 seconds with dark red tint */
+    filter: blur(50px) sepia(0.3) hue-rotate(-20deg) saturate(1.2);
+    animation: removeBlur 13s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes removeBlur {
+    0%, 95% {
+        filter: blur(20px) sepia(0.3) hue-rotate(-20deg) saturate(1.2);
+    }
+    100% {
+        filter: blur(0px) sepia(0) hue-rotate(0deg) saturate(1);
+    }
+}
+
+/* ============================================
+   BACKGROUND - Add your background image here
+   ============================================ */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color);
+    /* ADD YOUR BACKGROUND IMAGE HERE */
+    /* INSTRUCTIONS: Place your background image in the same folder */
+    /* Then update the filename below */
+    background-image: url('ecd2defef584192589842c1ac87e066e.jpg'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    /* Permanent subtle blur with dark red tint for text visibility */
+    filter: blur(3px) sepia(0.15) hue-rotate(-20deg);
+}
+
+/* ============================================
+   CONTENT WRAPPER - Centers the text
+   ============================================ */
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* NO HOVER EFFECT for the glass card - removed */
+
+/* ============================================
+   FROSTED GLASS CARD - Beautiful blurry shape behind text
+   ============================================ */
+.content-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(95%, 1000px);
+    height: auto;
+    min-height: 500px;
+    padding: 4rem;
+    /* Frosted glass effect - SOFTER */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    box-shadow: 
+        0 4px 20px 0 rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+    z-index: -1;
+    /* Subtle gradient overlay */
+    background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    /* NO TRANSITION - removed hover effect */
+}
+
+/* ============================================
+   MAIN HEADING - "Happy Rose Day, Apsara"
+   ============================================ */
+.main-heading {
+    font-family: var(--heading-font);
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--main-heading-color);
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    text-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.15),
+        0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Cursor on text only */
+    cursor: var(--cursor-image), auto;
+}
+
+.main-heading:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* ============================================
+   MAIN TEXT - Lorem ipsum paragraph
+   ============================================ */
+.main-text {
+    font-family: var(--text-font);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--main-text-color);
+    max-width: 700px;
+    line-height: 1.4; /* Reduced from 1.8 for tighter spacing */
+    letter-spacing: 0.01em;
+    text-shadow: 
+        0 1px 4px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Cursor on text only */
+    cursor: var(--cursor-image), auto;
+}
+
+.main-text:hover {
+    transform: translateY(-3px) scale(1.01);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Mobile optimization
+   ============================================ */
+@media (max-width: 768px) {
+    .transition-text {
+        font-size: 2.5rem;
+        padding: 0 1rem;
+        white-space: normal;
+    }
+    
+    .main-heading {
+        font-size: 2.5rem;
+    }
+    
+    .main-text {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+
+    .content-wrapper::before {
+        width: 90%;
+        min-height: 350px;
+        padding: 2rem;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .transition-text {
+        font-size: 2rem;
+    }
+    
+    .main-heading {
+        font-size: 2rem;
+    }
+    
+    .main-text {
+        font-size: 0.9rem;
+    }
+
+    .content-wrapper::before {
+        width: 95%;
+        min-height: 300px;
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+}
