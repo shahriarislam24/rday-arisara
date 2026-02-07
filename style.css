@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Domine:wght@400..700&family=Parisienne&display=swap');
 /* ============================================
    ROOT DIRECTORY - CUSTOMIZE COLORS & FONTS HERE
    ============================================ */
@@ -10,8 +11,8 @@
     --transition-text-color: #ffffff;   /* Color for "I love you" text during transition (white) */
     
     /* FONTS - Apple system fonts for that iPhone feel */
-    --heading-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --heading-font: Caladea', Arial, sans-serif;
+    --text-font: Caladea, Arial, sans-serif;
     --transition-font: Parisienne, Arial, sans-serif;
     
     /* CUSTOM CURSOR - Add your lily image here */
@@ -345,4 +346,5 @@ a, button, input, textarea, select {
         padding: 1.5rem;
         border-radius: 15px;
     }
+
 }
